@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMDB Film Search</title>
+</head>
+<body>
+    <h1>Search for Films</h1>
+    <input type="text" id="search-input" placeholder="Enter film title...">
+    <button id="search-button">Search</button>
+    <div id="results"></div>
+
+    <script>
+        const apiKey = 'YOUR_API_KEY'; // Replace with your actual TMDB API key
+        document.getElementById('search-button').addEventListener('click', () => {
+            const query = document.getElementById('search-input').value;
+            fetch(`https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${query}`)
+                .then(response => response.json())
+                .then(data => {
+                    const resultsDiv = document.getElementById('results');
+                    resultsDiv.innerHTML = '';
+                    data.results.forEach(movie => {
+                        resultsDiv.innerHTML += `<p>${movie.title} (${movie.release_date.split('-')[0]})</p>`;
+                    });
+                });
+        });
+    </script>
+</body>
+</html>
